@@ -36,3 +36,18 @@ en el análisis de retención y en la segmentación RFM.
 - Líderes: health_beauty, watches_gifts y bed_bath_table.
 - bed_bath_table vende más unidades pero genera menos ingresos que
   watches_gifts por su menor precio promedio.
+
+## Fase 3: Limpieza y EDA (Python)
+
+**Limpieza**
+- Fechas convertidas de texto a datetime; 0 filas duplicadas en 112,650.
+- 2,454 artículos sin fecha de entrega: pedidos enviados, cancelados
+  o en proceso (solo 8 son inconsistencias marcadas como "delivered").
+- 1,603 artículos sin categoría (1.4%): se etiquetaron "sin_categoria".
+
+**Hallazgos**
+- Mediana de entrega: 10.2 días; p90: 22.9 días. Solo 0.3% supera
+  los 60 días (no se eliminaron, se reportan con mediana y percentiles).
+- 7.8% de los artículos llegó después de la fecha estimada.
+- Los tiempos de entrega varían mucho por estado: SP ~7 días vs. AM ~26.
+- Validación cruzada: los ingresos mensuales en Python coinciden con SQL.
