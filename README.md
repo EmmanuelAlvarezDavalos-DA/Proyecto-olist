@@ -51,3 +51,34 @@ en el análisis de retención y en la segmentación RFM.
 - 7.8% de los artículos llegó después de la fecha estimada.
 - Los tiempos de entrega varían mucho por estado: SP ~7 días vs. AM ~26.
 - Validación cruzada: los ingresos mensuales en Python coinciden con SQL.
+
+## Fase 4: Segmentación RFM (Python)
+
+**Metodología**
+- Unidad de análisis: cliente real (customer_unique_id); 93,358 clientes
+  con al menos un pedido entregado.
+- Recencia medida contra el final del dataset (oct-2018); monetario =
+  gasto total en productos (sin flete).
+- R y M en cuartiles (1-4). F en dos niveles (1 compra vs. recompra),
+  porque el 97% de los clientes compró una sola vez.
+- "Perdidos" es una etiqueta de convención: no implica que el cliente
+  no volvería a comprar.
+
+**Hallazgos**
+- Solo 3.0% de los clientes (2,801) volvió a comprar.
+- "Nuevos de alto valor": 24.0% de los clientes y 39.2% de los ingresos
+  (R$ 5.2 M). Es la mayor oportunidad para impulsar una segunda compra.
+- Perdidos y Únicos en riesgo: 48.4% de los clientes y 47.2% de los
+  ingresos históricos, con una sola compra hace más de ~220 días.
+- Campeones y Leales en riesgo: 3.0% de los clientes, gasto medio de
+  R$ 255-264.
+
+**Recomendaciones**
+- Nuevos de alto valor: campaña de segunda compra poco después de la
+  primera (probar con un test A/B).
+- Únicos en riesgo: reactivación antes de que pasen a "Perdidos".
+- Leales en riesgo: contacto personalizado (solo 1,252 clientes).
+- Campeones: programa de lealtad.
+- Perdidos: acciones de bajo costo, sin inversión fuerte.
+- Escenario ilustrativo: si 5% de los Nuevos de alto valor recomprara,
+  serían ~R$ 259 mil adicionales (~2% de los ingresos históricos).
